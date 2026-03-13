@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Portail du LCPD</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:white;
+color:#0055cc;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+}
+
+.logo{
+font-weight:bold;
+font-size:22px;
+}
+
+.city{
+font-size:18px;
+}
+
+/* MENU */
+
+nav{
+border-top:1px solid #ddd;
+padding:10px 40px;
+}
+
+nav a{
+margin-right:20px;
+text-decoration:none;
+color:#0055cc;
+font-weight:bold;
+}
+
+/* MAIN BOX */
+
+.mainbox{
+max-width:900px;
+margin:80px auto;
+border:2px solid #eee;
+padding:60px;
+text-align:center;
+border-radius:8px;
+}
+
+.mainbox h1{
+font-size:26px;
+margin-bottom:40px;
+}
+
+/* BUTTONS */
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:40px;
+}
+
+button{
+padding:20px 40px;
+font-size:22px;
+border:none;
+cursor:pointer;
+border-radius:6px;
+}
+
+.yes{
+background:red;
+color:white;
+}
+
+.no{
+background:green;
+color:white;
+}
+
+/* PROGRESS */
+
+.progress-area{
+display:none;
+margin-top:30px;
+}
+
+.progress-text{
+margin-bottom:10px;
+font-size:18px;
+}
+
+.progress-container{
+width:100%;
+background:#eee;
+border-radius:10px;
+overflow:hidden;
+}
+
+.progress-bar{
+height:20px;
+width:0%;
+background:#0055cc;
+}
+
+/* RESULT */
+
+.result{
+display:none;
+margin-top:30px;
+font-size:20px;
+}
+
+/* RED FLASH */
+
+.flash{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:red;
+opacity:0;
+pointer-events:none;
+animation:flash 0.3s infinite;
+display:none;
+}
+
+@keyframes flash{
+0%{opacity:0;}
+50%{opacity:0.45;}
+100%{opacity:0;}
+}
+
+/* PRANK MESSAGE */
+
+.prankMessage{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+border:4px solid #00aa00;
+padding:40px;
+font-size:28px;
+color:#00aa00;
+font-weight:bold;
+z-index:9999;
+display:none;
+text-align:center;
+border-radius:10px;
+}
+
+/* GREEN FILTER */
+
+.greenFilter{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,255,0,0.2);
+pointer-events:none;
+z-index:9998;
+display:none;
+}
+
+/* FOOTER */
+
+footer{
+position:fixed;
+bottom:10px;
+width:100%;
+text-align:center;
+font-size:12px;
+color:#777;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="flash" id="flash"></div>
+<div class="greenFilter" id="greenFilter"></div>
+
+<header>
+<div class="logo">LCPD-Lyon City Prank Department</div>
+<div class="city">Portail D'auto dénonciation de l'administration Prankaise</div>
+</header>
+
+<nav>
+<a href="#">Nos arrestaFions</a>
+<a href="#">Notre Mission, [ne pas] vous protéger </a>
+</nav>
+
+<div class="mainbox">
+
+<h1 id="mainText">
+Vous êtes sur le portail d'auto-dénonciation du LCPD. 
+Souhaitez-vous auto-dénoncer pour un crime ?
+</h1>
+
+<div class="buttons" id="buttons">
+<button class="yes" onclick="start('yes')">OUI</button>
+<button class="no" onclick="start('no')">NON</button>
+</div>
+
+<div class="progress-area" id="progressArea">
+
+<div class="progress-text">
+Chargement Veuillez Patienter... <span id="percent">0%</span>
+</div>
+
+<div class="progress-container">
+<div class="progress-bar" id="bar"></div>
+</div>
+
+</div>
+
+<div class="result" id="resultText"></div>
+
+</div>
+
+<div class="prankMessage" id="prankMessage">
+ET NON TU T'ES FAIT PRANKER HAHAHAHAHA !!
+</div>
+
+<footer>
+Tous droits réservés--Lit pas ça trou de balle va te dénoncer mdr
+</footer>
+
+<script>
+
+function start(choice){
+
+document.getElementById("mainText").style.display="none"
+document.getElementById("buttons").style.display="none"
+document.getElementById("progressArea").style.display="block"
+
+let bar=document.getElementById("bar")
+let percent=document.getElementById("percent")
+
+let width=0
+
+let interval=setInterval(function(){
+
+width+=2
+
+bar.style.width=width+"%"
+percent.innerText=width+"%"
+
+if(width>=100){
+
+clearInterval(interval)
+
+document.getElementById("progressArea").style.display="none"
+
+let message=""
+
+if(choice==="yes"){
+message="Vous allez vous dénoncer pour un crime que vous avez commis. Une patrouille est en route vers votre domicile. Si vous n'obtempérez pas, nous ferons appel au CACAPN"
+}else{
+message="Vous mentez et refusez de vous dénoncer pour un crime que vous avez commis. Une patrouille est en route vers votre domicile. Si vous n'obtempérez pas, nous ferons appel au CACAPN"
+}
+
+document.getElementById("resultText").innerText=message
+document.getElementById("resultText").style.display="block"
+
+document.getElementById("flash").style.display="block"
+
+/* PRANK AU BOUT DE 10 SECONDES */
+
+setTimeout(function(){
+
+document.getElementById("flash").style.display="none"
+
+document.getElementById("greenFilter").style.display="block"
+
+document.getElementById("prankMessage").style.display="block"
+
+},10000)
+
+}
+
+},100)
+
+}
+
+</script>
+
+</body>
+</html>
